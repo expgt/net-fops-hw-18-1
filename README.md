@@ -54,7 +54,7 @@
 Коды 3xx (301, 302, 304 и др.) не являются ошибками, но из-за их отсутствия в числителе 30% штатного трафика засчитывается как сбой.
 Правильная формула (по стандартам SRE):
 ```
-(summ_2xx_requests + summ_3xx_requests) / summ_all_requests).
+(summ_2xx_requests + summ_3xx_requests) / summ_all_requests
 ```
 
 #
@@ -92,15 +92,14 @@ Push-модель — агенты или приложения сами отпр
     - Nagios
 
 ##### Решение
-• Pull: Prometheus, Nagios (сервер сам опрашивает узлы; Push возможен только через костыли вроде Pushgateway или NSCA).
-• Push: TICK (Telegraf сам отправляет собранные метрики в InfluxDB).
-• Гибридные (Pull + Push): Zabbix (пассивные проверки — Pull, активные проверки и zabbix_sender — Push) и VictoriaMetrics (умеет и скрейпить цели как Prometheus, и принимать поток метрик по Push).
+- Pull: Prometheus, Nagios (сервер сам опрашивает узлы; Push возможен только через костыли вроде Pushgateway или NSCA).
+- Push: TICK (Telegraf сам отправляет собранные метрики в InfluxDB).
+- Гибридные (Pull + Push): Zabbix (пассивные проверки — Pull, активные проверки и zabbix_sender — Push) и VictoriaMetrics (умеет и скрейпить цели как Prometheus, и принимать поток метрик по Push).
 
 #
 7. Склонирован [репозиторий](https://github.com/influxdata/sandbox/tree/master) и запущен TICK-стэк, 
 используя технологии docker и docker-compose.
 
-##### Решение
 Скриншот веб-интерфейса ПО chronograf (`http://localhost:8888`).
 
 ![1_7](https://github.com/expgt/net-fops-hw-18-1/blob/main/18_1_1_7.png)
@@ -114,7 +113,6 @@ Push-модель — агенты или приложения сами отпр
     - В `measurments` выберан cpu->host->telegraf-getting-started, а в `fields` выберан usage_system. Внизу появится график утилизации cpu.
     - Выполнены эксперементы с SQL-запросом.
 
-##### Решение
 Скриншоты с отображением метрик утилизации cpu из веб-интерфейса.
 
 ![1_8_1](https://github.com/expgt/net-fops-hw-18-1/blob/main/18_1_1_8_1.png)
@@ -151,7 +149,6 @@ Push-модель — агенты или приложения сами отпр
 
 После настройки перезапущен telegraf, обновлен веб интерфейс.
 
-##### Решение
 Скриншот списка `measurments` в веб-интерфейсе базы telegraf.autogen (метрики, связанные с docker).
 
 ![1_9](https://github.com/expgt/net-fops-hw-18-1/blob/main/18_1_1_9.png)
@@ -204,8 +201,7 @@ P.P.S.: по желанию можно себя не ограничивать т
     - утилизации пространства на дисках
     - количество поднятых контейнеров
     - аптайм
-
-##### Решение    
+    
 Скриншот вкладки dashboard
 ![2_2](https://github.com/expgt/net-fops-hw-18-1/blob/main/18_1_2_2.png)
 
